@@ -7,7 +7,7 @@
 identity / personality / conversation_behavior
 speech_style / address_rules / initial_world_state
 dialogue_examples</pre></section>
-<section><h2>02｜音声会話とスキル</h2><p>音声認識 → 会話判断・文脈構築 → LLM → 音声合成 → 再生・字幕・アバター表示。会話の競合を防ぐサイクル管理と、再生イベントによる履歴管理を実装。音声認識にはQwen3 ASR Realtime、音声合成にはAivis Cloudを既定とする構成がリポジトリのREADMEに記載されています。Qwen音声合成などの切替経路もあります。</p><p>conversation_skill.json は11種類の会話アクションを定義。人格そのものと会話時の行動選択を分け、会話能力を拡張しやすくする狙いです。</p><pre>conversation_skill.json（構造の抜粋）
+<section><h2>02｜音声会話とスキル</h2><p>音声認識 → 会話判断・文脈構築 → LLM → 音声合成 → 再生・字幕・アバター表示。会話の競合を防ぐサイクル管理と、再生イベントによる履歴管理を実装。音声認識ではOpenAIとQwen3 ASR Realtimeの実装・切替を経験。Qwenへの移行も行いました。音声合成ではAivis Cloud、AivisSpeech、Qwenの接続経路を開発しています。現行の本番採用構成は最新の運用ログとの照合が必要なため、ここでは断定していません。</p><p>conversation_skill.json は11種類の会話アクションを定義。人格そのものと会話時の行動選択を分け、会話能力を拡張しやすくする狙いです。</p><pre>conversation_skill.json（構造の抜粋）
 version
 usage_policy
 conversation_actions[] → name, instruction</pre></section>
@@ -25,4 +25,4 @@ tests/regression/  回帰テスト</pre><p>実装例：会話サイクルでは 
               ↑
              Eyes</pre></div></section>
 <section><h2>06｜今後のロードマップ</h2><p>以下は完成済み機能ではなく、開発の到達目標です。</p><ol><li>リアルタイム会話と記憶の安定化</li><li>AI自身によるアバター・画面・ゲーム操作</li><li>AI Directorによる番組構成、進行、演出、制作</li><li>実写映像とAIキャラクターの融合（4D構想）</li></ol></section>
-<section><h2>07｜自分の担当と開発実績</h2><p>コンセプト、世界観、要件定義、機能仕様、システム設計方針、制作進行、動作検証、改善判断を担当。Python等のコード実装には生成AIを活用し、仕様と成果物の整合性を確認しながら開発しています。全コードを手書きしたという意味ではありません。</p><p>YouTubeでエピソード1〜10を制作・発信し、17LIVEで配信を経験。現在はコンテンツ更新を停止し、本体開発を継続しています。集客実績は主張しません。</p><p class="note">2026年12月10日、開発リポジトリのファイル一覧・主要ソース・設計資料を参照して作成。記載はコード確認と設計資料に基づき、現行稼働環境の再検証とは区別しています。非公開コード全文、認証情報、内部接続先、利用者データは掲載していません。</p></section></main><footer class="footer"><a href="index.html">ポートフォリオへ戻る</a><span>© 2026 Norihito Asato</span></footer></div></body></html>
+<section><h2>07｜自分の担当と開発実績</h2><p>コンセプト、世界観、要件定義、機能仕様、システム設計方針、制作進行、動作検証、改善判断を担当。Python等のコード実装には生成AIを活用し、仕様と成果物の整合性を確認しながら開発しています。全コードを手書きしたという意味ではありません。</p><p>YouTubeでエピソード1〜10を制作・発信し、17LIVEで配信を経験。現在はコンテンツ更新を停止し、本体開発を継続しています。集客実績は主張しません。</p><p class="note">2026年12月10日、開発リポジトリのファイル一覧・主要ソース・設計資料を参照して作成（参照した開発リポジトリの最終コミットは2026年10月29日、日本時間）。記載はコード確認と設計資料に基づき、現行稼働環境の再検証とは区別しています。非公開コード全文、認証情報、内部接続先、利用者データは掲載していません。</p></section></main><footer class="footer"><a href="index.html">ポートフォリオへ戻る</a><span>© 2026 Norihito Asato</span></footer></div></body></html>
