@@ -3,18 +3,19 @@
 
 .tech{max-width:900px;margin:auto}.tech section{padding:30px 0;border-bottom:1px solid var(--line)}.tech h2{color:var(--mint)}.tech pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111f2b;padding:20px;border-radius:12px;border:1px solid var(--line)}.tech img{width:100%;border-radius:20px}.tech li{margin:.5em 0}.tech .hero{display:block;padding:48px 0}.tech h1{font-size:clamp(2rem,5vw,3.5rem)}.tech .about{margin:16px 0}</style></head><body><div class="wrap tech"><header class="nav"><div class="logo">AI082 / TECHNICAL PORTFOLIO</div><a href="index.html">ポートフォリオへ戻る</a></header><main>
 <section class="hero"><div class="eyebrow">Autonomous AI Entertainment System</div><h1>AI082（お初）<br><span>会話するAIから、自ら演じるAIへ。</span></h1><p>企画・設計・開発ディレクション：安里徳人。生成AIとの協働による個人開発プロジェクト。世界観、人格、音声会話、配信画面、記憶、演出を一つの体験として設計しています。</p><img src="assets/ai082-stream.webp" alt="AI082の既存配信画面"></section>
+<section><h2>AI082が目指す差別化</h2><div class="about aboutgrid"><div><h3>人格を持つ出演者</h3><p>人間がアバターを演じる方式ではなく、AI自身が会話・行動を選ぶ出演者を目指す。人格、口調、世界観、会話スキルを分離して設計しています。</p></div><div><h3>関係が続く会話</h3><p>単発の質問応答にとどまらず、重要な記憶、直近の会話、人物別の記憶を分け、継続的な関係を表現する基盤を実装しています。</p></div><div><h3>キャラクターと番組を一体で企画</h3><p>世界観、シナリオ、音声、字幕、コメント、画面構成までを一つの視聴体験として制作。動画10話とライブ配信を通じて企画を形にしました。</p></div><div><h3>出演から演出へ</h3><p>将来的にはAIが画面を認識し、演出意図を決め、舞台や外部アプリを操作する構想。現段階では設計・基盤開発であり、完全自律の番組制作は未完成です。</p></div></div><p class="note">上記は本プロジェクトの設計上の差別化方針であり、他製品に同等機能がないことや市場での優位性を実証したものではありません。</p></section>
 <section><h2>01｜世界観と人格設計</h2><p>「夢から現へ」。遊郭「夢船」を舞台に、お初が自分の言葉で人と関わる世界を企画。人格・口調・呼称・会話行動を identity.json に分離し、会話処理から独立して管理する設計です。</p><pre>identity.json（確認済みのキー抜粋）
 identity / personality / conversation_behavior
 speech_style / address_rules / initial_world_state
-dialogue_examples</pre></section>
+dialogue_examples</pre><h3>クリエイティブディレクション</h3><p>「夢から現へ」を軸に、遊郭「夢船」の世界観、キャラクターの呼称・語り口、物語の展開を設計。視聴者に単なる音声アシスタントではなく、物語の中から現れた一人のキャラクターとして接してもらうことを意図しています。YouTubeではエピソード形式で世界観を伝え、ライブではお初の表示・字幕・コメント・トピックを組み合わせた画面を制作しました。集客効果は未実証です。</p></section>
 <section><h2>02｜音声会話とスキル</h2><p>音声認識 → 会話判断・文脈構築 → LLM → 音声合成 → 再生・字幕・アバター表示。会話の競合を防ぐサイクル管理と、再生イベントによる履歴管理を実装。音声認識ではOpenAIとQwen3 ASR Realtimeの実装・切替を経験。Qwenへの移行も行いました。音声合成ではAivis Cloud、AivisSpeech、Qwenの接続経路を開発しています。現行の本番採用構成は最新の運用ログとの照合が必要なため、ここでは断定していません。</p><p>conversation_skill.json は11種類の会話アクションを定義。人格そのものと会話時の行動選択を分け、会話能力を拡張しやすくする狙いです。</p><pre>conversation_skill.json（構造の抜粋）
 version
 usage_policy
-conversation_actions[] → name, instruction</pre></section>
+conversation_actions[] → name, instruction</pre><p>定義例：共感、意見、短い反応、受容、連想、推測、自己開示、軽いユーモア、話題の展開・転換・終了。毎回同じ応答形式に固定しない会話設計です。</p></section>
 <section><h2>03｜記憶とリスナー管理</h2><div class="about"><h3>Important Memory</h3><p>重要な情報を通常の会話履歴から分離。重複やリスナー固有情報の混入を防ぐ処理と訂正処理を備えています。</p><pre>{"important_memories": [], "_applied_turn_updates": []}</pre><h3>Recent Conversation / History</h3><p>直近の会話を文脈として取得する関数は既定30メッセージ。履歴保存処理は直近100メッセージを保持。長期的な重要情報と直近の流れを分離する構成です。</p><h3>Person Memory</h3><p>配信プラットフォームと表示名に基づく識別処理を設け、人物ID単位で記憶を管理。訂正履歴、重複防止、公開配信での再利用制限を実装しています。実際のリスナー情報は掲載しません。</p><pre>person_memory_version / memories[]
 記憶項目：memory_id, person_id, summary, category,
 created_at, updated_at, source</pre></div><p>JSON保存には型検証、アトミック置換、更新IDによる重複防止、競合検出を採用。破損した既存データを空の状態として上書きしない設計です。</p></section>
-<section><h2>04｜Python実装と品質管理</h2><div class="about aboutgrid"><div><h3>約12,770行</h3><p>中核Python 2ファイルの合計（改行区切り、空行・コメントを含む）。全体のコード行数ではありません。</p></div><div><h3>主要モジュール</h3><p>会話・サーバー・コメント処理・内部機能・配信UI・回帰テストを分離。</p></div></div><pre>ai082_core.py      約5,573行
+<section><h2>04｜Python実装と品質管理</h2><div class="about"><h3>個人開発で担当した範囲</h3><p>自分で課題を定義し、会話の流れ、記憶の分離、音声入出力、コメント処理、画面連携の要件と設計方針を決定。生成AIと協働してPythonの実装・修正を進め、動作確認、問題の切り分け、修正指示、採否判断を担当しています。</p><p>実装対象は会話生成・履歴更新・人物別記憶・非同期会話制御・音声処理・配信サーバーまで。コードを独力でゼロから記述した行数は計測しておらず、以下の行数は共同開発した成果物の規模です。</p></div><div class="about aboutgrid"><div><h3>約12,770行</h3><p>中核Python 2ファイルの合計（改行区切り、空行・コメントを含む）。全体のコード行数ではありません。</p></div><div><h3>主要モジュール</h3><p>会話・サーバー・コメント処理・内部機能・配信UI・回帰テストを分離。</p></div></div><pre>ai082_core.py      約5,573行
 ai082_server.py    約7,197行
 comment_router/    コメント受付・選択・判断
 internal/          記憶・音声・会話サイクル・保存
