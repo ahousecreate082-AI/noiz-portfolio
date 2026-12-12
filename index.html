@@ -1,9 +1,125 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="安里徳人のポートフォリオ。AIキャラクター開発、ロードマップ設計、記憶管理ツールの企画・制作過程を紹介します。"><meta name="theme-color" content="#09121b"><title>安里徳人 | 企画・制作ポートフォリオ</title><style>
 :root{color-scheme:dark;--bg:#09121b;--panel:#111f2b;--line:#293a46;--text:#f2f7f5;--muted:#abc0c4;--mint:#94e6cc;--gold:#d6b783}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(ellipse at 15% 0%,#15352f 0,transparent 34%),radial-gradient(ellipse at 95% 12%,#163447 0,transparent 30%),var(--bg);line-height:1.8}a{color:inherit}a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 0;border-bottom:1px solid var(--line)}.logo{font-weight:850;letter-spacing:.15em;font-size:.95rem}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.85rem}.navlinks a{text-decoration:none}.hero{padding:94px 0 84px;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center}.eyebrow{color:var(--mint);text-transform:uppercase;font-size:.82rem;letter-spacing:.19em;font-weight:700}.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.22;letter-spacing:-.045em;margin:16px 0 24px}.hero h1 span{color:var(--mint)}.intro{font-size:1.06rem;color:#cfdddc;max-width:600px}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #6fa999;border-radius:100px;padding:10px 20px;text-decoration:none;font-weight:700;font-size:.91rem;background:#16382f}.btn.ghost{background:none;border-color:var(--line)}.art{aspect-ratio:1/1;border:1px solid #326059;border-radius:38px;position:relative;display:grid;place-items:center;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%,transparent 0,transparent 36px,#285449 37px,#285449 38px)}.art:before,.art:after{content:"";position:absolute;border:1px solid #69ac9b;border-radius:50%;width:68%;height:68%;transform:rotate(32deg) scaleX(.55)}.art:after{transform:rotate(-32deg) scaleX(.55)}.art strong{font-size:clamp(3rem,6vw,6rem);letter-spacing:-.1em;text-shadow:0 0 35px #255a50;z-index:1}.art small{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--mint);letter-spacing:.2em;font-size:.72rem}.section{padding:64px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:28px}.section h2{font-size:clamp(1.75rem,3vw,2.5rem);margin:8px 0 0;line-height:1.4}.sectionhead p{color:var(--muted);font-size:.89rem;margin:0}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.project{overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#14232e,#101b25);border-radius:22px}.visual{width:100%;min-width:0;aspect-ratio:16/9;display:block;position:relative;overflow:hidden;background:#122730}.visual .word{font-weight:900;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.07em;z-index:1}.visual.ai{background:radial-gradient(circle at 50% 55%,#34676a,#152f3e 44%,#101e2a 75%)}.visual.ai:before{content:"";width:170px;height:170px;position:absolute;border:1px solid #8cd8d2;border-radius:50%;box-shadow:0 0 0 26px #1a394066,0 0 0 59px #17303966}.visual.stream{padding:0}.visual img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;display:block}.visual.cer{background:radial-gradient(ellipse at center,#1d4d45,#102a2c)}.roadmap{display:flex;gap:24px;align-items:center;position:relative}.roadmap:before{content:"";height:2px;left:24px;right:24px;background:#75cfac;position:absolute}.node{position:relative;width:56px;height:56px;border-radius:50%;border:2px solid #a4ebd2;background:#1a4b43;box-shadow:0 0 20px #559a7c70}.node:nth-child(2){width:76px;height:76px;background:#357361}.node:nth-child(3){background:#244d4c}.visual.memory{background:linear-gradient(125deg,#1c3643,#162b32)}.memcard{width:245px;border:1px solid #56887f;background:#0d2028ed;border-radius:14px;padding:15px;box-shadow:19px 19px 0 #33595455}.memline{height:9px;border-radius:6px;background:#7cc9b9;margin:12px 0;opacity:.8}.memline:nth-child(2){width:65%;opacity:.5}.memline:nth-child(3){width:84%;opacity:.35}.content{padding:25px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pill{border:1px solid #38554d;border-radius:50px;padding:2px 10px;color:#b4e5cf;font-size:.76rem}.pill.progress{border-color:#6a5b3a;color:#f3d9a6}.content h3{font-size:1.5rem;margin:0 0 8px}.content p{color:#c1d0d0;margin:0 0 14px;font-size:.92rem}.content dl{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}.content dt{color:var(--mint);font-size:.79rem;font-weight:750;margin-top:9px}.content dd{margin:3px 0 0;color:#d5dfdc;font-size:.9rem}.about{border:1px solid var(--line);border-radius:24px;padding:30px;background:#12202b}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.about h3{margin:0 0 8px;color:var(--mint)}.about p{color:#ccd8d8;margin:0}.note{margin:30px 0 0;padding:16px 20px;border-left:3px solid var(--gold);background:#17262c;color:#d2dcd7;font-size:.87rem}.footer{margin-top:60px;border-top:1px solid var(--line);padding:30px 0 40px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.8rem}.footer a{color:var(--mint)}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:64px 0}.art{max-width:330px;width:100%;justify-self:center}.projects,.aboutgrid{grid-template-columns:1fr}.section{padding:45px 0}.sectionhead{display:block}.nav{flex-direction:column;align-items:flex-start;gap:12px}.navlinks{width:100%;flex-wrap:wrap;gap:8px 16px}.navlinks a{white-space:nowrap}.logo{max-width:100%;overflow-wrap:anywhere}.visual{height:auto}.footer{display:block}}
+
+.hero h1 .hero-line {
+  display: inline-block;
+  color: inherit;
+}
+.hero h1 .hero-line-accent {
+  color: var(--mint);
+}
+
+.ambient-light {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+body > .wrap {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-light {
+    display: block;
+  }
+  .ambient-light span {
+    position: absolute;
+    inset-block-start: var(--lane);
+    inset-inline-start: 50%;
+    width: var(--size, 3px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #b6eadf;
+    opacity: 0;
+    animation:
+      ambient-light-travel var(--duration) var(--delay) cubic-bezier(.22, .42, .48, 1) infinite,
+      ambient-light-glow var(--duration) var(--delay) linear infinite;
+  }
+  .ambient-light span:nth-child(odd) {
+    --origin: -52vw;
+    --approach: -2vw;
+  }
+  .ambient-light span:nth-child(even) {
+    --origin: 52vw;
+    --approach: 2vw;
+  }
+
+  .hero .art::before {
+    animation: hero-orbit-clockwise 20s linear infinite;
+  }
+  .hero .art::after {
+    animation: hero-orbit-counterclockwise 24s linear infinite;
+  }
+
+  .hero-line {
+    animation: hero-line-in 1400ms ease-in-out both;
+  }
+  .hero-line-accent {
+    animation-delay: 850ms;
+  }
+}
+
+@keyframes ambient-light-travel {
+  from { transform: translate(var(--origin), var(--drift)); }
+  to { transform: translate(var(--approach), 0); }
+}
+@keyframes ambient-light-glow {
+  0% { opacity: 0; }
+  14% { opacity: .20; }
+  65% { opacity: .15; }
+  100% { opacity: 0; }
+  from { box-shadow: 0 0 16px 5px #76c4b280; }
+  to { box-shadow: 0 0 2px 0 #76c4b230; }
+}
+
+@keyframes hero-orbit-clockwise {
+  from { transform: rotate(32deg) scaleX(.55); }
+  to { transform: rotate(212deg) scaleX(.55); }
+}
+@keyframes hero-orbit-counterclockwise {
+  from { transform: rotate(-32deg) scaleX(.55); }
+  to { transform: rotate(-212deg) scaleX(.55); }
+}
+
+@keyframes hero-line-in {
+  from { opacity: .15; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style></head><body>
+<div class="ambient-light" aria-hidden="true">
+  <span style="--lane:15%;--duration:17s;--delay:-3s;--drift:18px;--size:2px"></span>
+  <span style="--lane:11%;--duration:22s;--delay:-14s;--drift:-26px;--size:3px"></span>
+  <span style="--lane:32%;--duration:23s;--delay:-18s;--drift:-22px;--size:3px"></span>
+  <span style="--lane:26%;--duration:16s;--delay:-5s;--drift:20px;--size:2px"></span>
+  <span style="--lane:43%;--duration:15s;--delay:-6s;--drift:26px;--size:3px"></span>
+  <span style="--lane:48%;--duration:20s;--delay:-12s;--drift:-18px;--size:3px"></span>
+  <span style="--lane:60%;--duration:21s;--delay:-15s;--drift:-16px;--size:2px"></span>
+  <span style="--lane:63%;--duration:17s;--delay:-2s;--drift:28px;--size:3px"></span>
+  <span style="--lane:75%;--duration:18s;--delay:-1s;--drift:24px;--size:3px"></span>
+  <span style="--lane:79%;--duration:24s;--delay:-17s;--drift:-12px;--size:2px"></span>
+  <span style="--lane:91%;--duration:24s;--delay:-16s;--drift:-21px;--size:3px"></span>
+  <span style="--lane:93%;--duration:19s;--delay:-9s;--drift:16px;--size:3px"></span>
+  <span style="--lane:7%;--duration:21s;--delay:-7s;--drift:-12px;--size:2px"></span>
+  <span style="--lane:5%;--duration:19s;--delay:-3s;--drift:15px;--size:3px"></span>
+  <span style="--lane:23%;--duration:25s;--delay:-11s;--drift:27px;--size:2px"></span>
+  <span style="--lane:18%;--duration:21s;--delay:-17s;--drift:-19px;--size:2px"></span>
+  <span style="--lane:37%;--duration:19s;--delay:-13s;--drift:14px;--size:3px"></span>
+  <span style="--lane:37%;--duration:24s;--delay:-6s;--drift:-22px;--size:2px"></span>
+  <span style="--lane:53%;--duration:24s;--delay:-4s;--drift:-14px;--size:2px"></span>
+  <span style="--lane:56%;--duration:22s;--delay:-19s;--drift:17px;--size:3px"></span>
+  <span style="--lane:68%;--duration:18s;--delay:-10s;--drift:-25px;--size:2px"></span>
+  <span style="--lane:70%;--duration:25s;--delay:-1s;--drift:15px;--size:2px"></span>
+  <span style="--lane:84%;--duration:22s;--delay:-20s;--drift:19px;--size:3px"></span>
+  <span style="--lane:87%;--duration:20s;--delay:-7s;--drift:-23px;--size:2px"></span>
+</div>
 <div class="wrap"><header class="nav"><div class="logo">NORIHITO ASATO / PORTFOLIO</div><nav class="navlinks" aria-label="ページ内リンク"><a href="#career">職務経歴</a><a href="#projects">制作事例</a><a href="#about">経験・強み</a><a href="#contact">連絡先</a></nav></header>
-<main><section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">Planning · Creative · AI Development</div><h1 id="hero-title">アイデアを、<br><span>動く形に。</span></h1><p class="intro">安里 徳人の企画・制作ポートフォリオ。会話型AIキャラクター、ロードマップツール、記憶管理ソフトウェア、AI連携基盤の制作を通じて、企画から実装・検証まで取り組んでいます。</p><p class="intro">完成した成果物だけでなく、制作中の試行錯誤や改善過程も大切にしています。</p><div class="links"><a class="btn" href="#projects">制作事例を見る ↓</a><a class="btn ghost" href="https://x.com/aibqza" target="_blank" rel="noopener noreferrer">Xで活動を見る ↗</a></div></div><div class="art" aria-hidden="true"><strong>AI ×<br>CREATE</strong><small>CONCEPT / BUILD / ITERATE</small></div></section>
+<main><section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">Planning · Creative · AI Development</div><h1 id="hero-title"><span class="hero-line">アイデアを、</span><br><span class="hero-line hero-line-accent">動く形に。</span></h1><p class="intro">安里 徳人の企画・制作ポートフォリオ。会話型AIキャラクター、ロードマップツール、記憶管理ソフトウェア、AI連携基盤の制作を通じて、企画から実装・検証まで取り組んでいます。</p><p class="intro">完成した成果物だけでなく、制作中の試行錯誤や改善過程も大切にしています。</p><div class="links"><a class="btn" href="#projects">制作事例を見る ↓</a><a class="btn ghost" href="https://x.com/aibqza" target="_blank" rel="noopener noreferrer">Xで活動を見る ↗</a></div></div><div class="art" aria-hidden="true"><strong>AI ×<br>CREATE</strong><small>CONCEPT / BUILD / ITERATE</small></div></section>
 <section id="career" class="section"><div class="sectionhead"><div><div class="eyebrow">Career</div><h2>職務経歴</h2></div><p>店舗運営からテクニカルサポート、個人開発まで</p></div><div class="about aboutgrid"><div><h3>店舗マネジメント</h3><p>飲食店GM、リゾート料飲部門のマネージャーとして店舗運営を統括。採用・教育、シフト・売上・経費管理、オペレーション整備を担当し、担当店で年間売上1億円を達成しました（2019年度）。</p></div><div><h3>写真・Web制作</h3><p>個人事業（Ahousecreate.co）で飲食店の料理写真撮影を受託。企業WebサイトをWordPress・HTML・CSSで制作し、構成・デザインから公開・引き渡しまで担当しました。</p></div><div><h3>テクニカルサポート</h3><p>ドコモ「あんしん遠隔サポート」で、顧客のスマートフォンへ遠隔接続し、端末設定やアプリ操作を支援。状況の聞き取り、原因の切り分け、設定・操作の案内を担当しました（2024〜2026年）。</p></div><div><h3>AI・ソフトウェア開発</h3><p>会話AI「AI082」、ロードマップツール「CER」、記憶管理ソフトウェア「My AI Memory Kit」、AI連携基盤「MADO」を個人開発。仕様策定から実装・検証・運用までを担当しています。</p></div></div><p class="note">保有資格：Webクリエイター能力認定試験 上級（2024年4月）／ドローン検定3級（2025年8月）／実用英語技能検定2級／中型自動車運転免許／小型船舶2級特殊免許／NBA認定バーテンダー技能認定資格</p><div class="links"><a class="btn" href="career-20261207.html" target="_blank" rel="noopener">職務経歴書を開く ↗</a></div></section>
 <section id="projects" class="section"><div class="sectionhead"><div><div class="eyebrow">Selected projects</div><h2>制作・開発プロジェクト</h2></div><p>公開できる範囲の企画・機能・進捗を紹介</p></div><div class="projects">
 <article class="project"><div class="visual stream"><img src="assets/ai082-stream.webp" alt="AI082の配信画面イメージ。キャラクター表示、ライブコメント欄、トピック表示、字幕表示を含む配信UI"></div><div class="content"><div class="meta"><span class="pill progress">継続開発中</span><span class="pill">企画・配信・AI</span></div><h3>AI082（お初）</h3><p>「夢から現へ」。AIキャラクターが自分の言葉で人と関わることを目指し、世界観と物語から、会話・配信の仕組みと、ライブ配信を想定した画面設計・演出まで開発している個人プロジェクトです。</p><div style="margin:12px 0 18px"><a class="btn" style="display:flex;background:var(--mint);color:#09121b;border-color:var(--mint);text-align:center" href="ai082.html">AI082 技術・開発詳細を見る ↗</a></div><dl><dt>コンセプト</dt><dd>キャラクターの人格・会話・物語・視聴者との関係を、一つの体験としてつなげる。</dd><dt>取り組んだ機能・制作</dt><dd>LLMを用いた対話設計、音声入出力、コメント表示・話題提示・字幕表示を含む配信UIの設計、配信フローの設計・試験。</dd><dt>活動状況</dt><dd>YouTubeでエピソード1〜10を制作・発信しましたが、現在は更新が止まっています。17LIVEでの配信経験はありますが、視聴者からの反応や集客実績は得られていません。AI082本体は次期開発環境の選定に向け、一時停止しています。</dd><dt>自分の担当</dt><dd>コンセプト企画、シナリオ・コンテンツ構成、機能仕様、制作進行、動作検証。</dd></dl></div></article>
